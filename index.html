@@ -1,0 +1,139 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Малина от Димы - Свежая малина</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Nunito:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <!-- Parallax Background -->
+    <div class="parallax-bg"></div>
+
+    <div class="container">
+        <!-- Header -->
+        <header>
+            <div class="logo">🍓 Малина от Димы</div>
+            <nav>
+                <ul>
+                    <li><a href="#gallery">Галерея</a></li>
+                    <li><a href="#order">Заказать</a></li>
+                </ul>
+            </nav>
+            <div class="header-phone">
+                <a href="tel:+79991234567">
+                    <i class="fas fa-phone"></i> +7 (999) 123-45-67
+                </a>
+            </div>
+        </header>
+
+        <!-- Hero Section -->
+        <section class="hero">
+            <h1>Свежая малина от Димы</h1>
+            <p>Выращиваем с любовью, собираем на пике спелости. Доставляем прямо с фермы к вашему столу.</p>
+            <a href="#order" class="btn">Заказать малину</a>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="glass-panel">
+            <h2>Галерея</h2>
+            <div class="gallery-grid">
+                <!-- User Images -->
+                <div class="gallery-item">
+                    <img src="assets/user_image_1.jpg" alt="Малина в ящиках">
+                </div>
+                <div class="gallery-item">
+                    <img src="assets/user_image_3.jpg" alt="Наш урожай">
+                </div>
+                <!-- Raspberry-specific Images from Web -->
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1577234286642-fc512a5f8f11?w=600&h=400&fit=crop"
+                        alt="Свежая малина крупным планом">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1588155486115-dc6c2a2d9e4f?w=600&h=400&fit=crop"
+                        alt="Красная малина в корзинке">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1464454709131-ffd692591ee5?w=600&h=400&fit=crop"
+                        alt="Малина на кусте">
+                </div>
+                <div class="gallery-item">
+                    <img src="https://images.unsplash.com/photo-1595854341625-f33ce0f24d70?w=600&h=400&fit=crop"
+                        alt="Ягоды малины">
+                </div>
+            </div>
+        </section>
+
+        <!-- Order Form -->
+        <section id="order" class="glass-panel">
+            <h2>Сделать заказ</h2>
+            <p style="margin-bottom: 20px;">Заполните форму или напишите нам в мессенджеры</p>
+
+            <form class="order-form" onsubmit="event.preventDefault(); alert('Спасибо за заказ! Мы свяжемся с вами.');">
+                <div class="form-group">
+                    <input type="text" placeholder="Ваше имя" required>
+                </div>
+                <div class="form-group">
+                    <input type="tel" placeholder="Ваш телефон" required>
+                </div>
+                <div class="form-group">
+                    <textarea rows="4" placeholder="Комментарий к заказу (количество, адрес доставки)"></textarea>
+                </div>
+                <button type="submit" class="btn">Отправить заявку</button>
+            </form>
+
+            <div class="social-buttons">
+                <a href="https://t.me/dimaraspberry" target="_blank" class="social-btn btn-telegram">
+                    <i class="fab fa-telegram"></i> Telegram
+                </a>
+                <a href="https://wa.me/79991234567" target="_blank" class="social-btn btn-whatsapp">
+                    <i class="fab fa-whatsapp"></i> WhatsApp
+                </a>
+            </div>
+        </section>
+
+        <!-- Footer -->
+        <footer>
+            <p>&copy; 2024 Малина от Димы. Все права защищены.</p>
+            <p style="margin-top: 10px; font-size: 1.2rem;">📞 +7 (999) 123-45-67</p>
+        </footer>
+    </div>
+
+    <script>
+        // Parallax Effect
+        window.addEventListener('scroll', function () {
+            const scrolled = window.pageYOffset;
+            const background = document.querySelector('.parallax-bg');
+            if (background) {
+                background.style.transform = 'translateY(' + (scrolled * 0.5) + 'px)';
+            }
+        });
+
+        // Scroll Animations
+        const observerOptions = {
+            threshold: 0.1
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('visible');
+                }
+            });
+        }, observerOptions);
+
+        document.querySelectorAll('section').forEach(section => {
+            section.classList.add('fade-in-section');
+            observer.observe(section);
+        });
+    </script>
+</body>
+
+</html>
